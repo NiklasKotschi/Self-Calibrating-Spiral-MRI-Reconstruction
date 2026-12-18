@@ -81,6 +81,14 @@ spiral-selfcal/
 ├── .github/               # CI/CD workflows
 └── docs/                  # mkdocs documentation
 ```
+## Data Sources
+
+| Data | Use | Access |
+|---|---|---|
+| **IXI brain** (T1, T2, PD, NIfTI) | Ground-truth images for simulation: add synthetic smooth phase and simulated coil maps | Open download, no account, CC BY-SA 3.0, acknowledge the source ([IXI](https://brain-development.org/ixi-dataset/)). Do not commit data to Git. |
+| **ISMRM RRSG CG-SENSE data** (radial brain/heart, spiral brain) | First reproduction benchmark | Zenodo, 281 MB total ([Zenodo](https://zenodo.org/records/3975887)), reference code ([GitHub](https://github.com/ISMRM/rrsg_challenge_01)) |
+| **ETH 7T spiral fMRI (SPIFI_0007)** | Real-data validation: contains both the nominal and the field-monitored trajectory, plus B0 and coil maps | ETH Research Collection, CC BY 4.0 Share-Alike ([Data in Brief](https://pmc.ncbi.nlm.nih.gov/articles/PMC8968017/), [download](https://doi.org/10.3929/ethz-b-000487412)) |
+| fastMRI brain (optional) | Larger training set | Requires an application with institutional affiliation; research or education use only ([fastMRI](https://fastmri.med.nyu.edu/)). 
 
 ## Requirements
 
@@ -91,7 +99,3 @@ spiral-selfcal/
 ## License
 
 Apache-2.0
-=======
-# Self-Calibrating-Spiral-MRI-Reconstruction
-Research question: Can a low-dimensional physical model of the gradient system (delay, eddy currents, low-pass) be estimated from the raw data alone inside an unrolled reconstruction network, and recover most of the image quality of eld-monitored trajectories without a GIRF calibration measurement?
-
