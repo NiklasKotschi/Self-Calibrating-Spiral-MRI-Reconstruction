@@ -1,0 +1,6 @@
+_sim_config:
+  _model: SimConfig
+  n_coils: 4
+  img_size: 64
+  kspace_size: 64
+  seed: 42

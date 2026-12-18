@@ -1,0 +1,8 @@
+_train_config:
+  _model: TrainConfig
+  n_cascades: 4
+  lr: 1e-3
+  batch_size: 2
+  n_epochs: 10
+  mixed_precision: True
+  device: "cpu"

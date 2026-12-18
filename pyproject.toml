@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spiral-selfcal"
+version = "0.1.0"
+description = "Self-calibrating 2D spiral MRI reconstruction"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "torch>=2.0",
+    "mri-nufft[finufft]",
+    "deepinv",
+    "h5py",
+    "ismrmrd",
+    "nibabel",
+    "matplotlib",
+    "pyyaml",
+    "pydantic>=2",
+    "typer",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+gpu = ["cufinufft"]
+tracking = ["mlflow"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "pre-commit", "nbstripout"]
+docs = ["mkdocs-material", "mkdocstrings[python]"]
+
+[tool.pytest.ini_options]
+markers = [
+    "gpu: mark test to run only on GPU",
+]
+python_paths = ["src"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "UP", "B", "SIM", "NPY"]
+
+[tool.mypy]
+strict = false
+disallow_untyped_defs = true
+src_dirs = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/selfcal"]
