@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# Self-Calibrating-Spiral-MRI-Reconstruction
-Research question: Can a low-dimensional physical model of the gradient system (delay, eddy currents, low-pass) be estimated from the raw data alone inside an unrolled reconstruction network, and recover most of the image quality of eld-monitored trajectories without a GIRF calibration measurement?
-=======
-=======
->>>>>>> 2e8f3a4 (Updated README.md for better understanding)
+
 # spiral-selfcal
 
 **Self-calibrating 2D spiral MRI reconstruction**
@@ -97,11 +91,7 @@ spiral-selfcal/
 ## License
 
 Apache-2.0
-<<<<<<< HEAD
->>>>>>> 8dcc344 (Write the project skeleton with claude.)
-=======
 =======
 # Self-Calibrating-Spiral-MRI-Reconstruction
 Research question: Can a low-dimensional physical model of the gradient system (delay, eddy currents, low-pass) be estimated from the raw data alone inside an unrolled reconstruction network, and recover most of the image quality of eld-monitored trajectories without a GIRF calibration measurement?
->>>>>>> 471b7e1 (Initial commit)
->>>>>>> 2e8f3a4 (Updated README.md for better understanding)
+
