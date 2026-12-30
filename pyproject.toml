@@ -29,11 +29,18 @@ tracking = ["mlflow"]
 dev = ["pytest", "pytest-cov", "ruff", "mypy", "pre-commit", "nbstripout"]
 docs = ["mkdocs-material", "mkdocstrings[python]"]
 
-[tool.pytest.ini_options]
-markers = [
-    "gpu: mark test to run only on GPU",
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-ra", "--showlocals"]
+strict = true
+filterwarnings = ["error"]
+log_level = "INFO"
+testpaths = [
+  "tests",
 ]
-python_paths = ["src"]
+
+
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
@@ -46,3 +53,7 @@ src_dirs = ["src"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/selfcal"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
