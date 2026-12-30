@@ -55,4 +55,3 @@ def four_coil_maps(img_size: int = 64) -> np.ndarray:
     """4 birdcage-like coil maps of size img_size x img_size."""
     from src.selfcal.physics.coils import birdcage_coil_map
     return birdcage_coil_map(img_size=img_size, n_coils=4, seed=42)
-

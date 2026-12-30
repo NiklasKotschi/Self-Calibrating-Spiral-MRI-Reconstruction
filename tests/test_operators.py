@@ -116,4 +116,3 @@ def test_operator_gpu(device: str) -> None:
 
     assert img_back.shape == img.shape
     print(f"GPU operator test passed: {img_back.shape}")
-

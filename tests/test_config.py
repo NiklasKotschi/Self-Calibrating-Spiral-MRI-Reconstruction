@@ -110,4 +110,3 @@ def test_load_config_yaml_train() -> None:
         assert cfg.n_cascades == 4
     finally:
         os.unlink(path)
-
