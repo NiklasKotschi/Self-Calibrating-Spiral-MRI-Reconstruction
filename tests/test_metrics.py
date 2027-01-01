@@ -7,7 +7,6 @@ torch autograd.
 from __future__ import annotations
 
 import torch
-import pytest
 
 from src.selfcal.metrics import nrmse, psnr, ssim
 

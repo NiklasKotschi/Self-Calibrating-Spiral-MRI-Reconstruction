@@ -13,14 +13,12 @@ Usage examples:
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 import typer
 
-from src.selfcal.config import load_config, SimConfig, TrainConfig
-from src.selfcal.data.download import download_rrsg, download_ixi
+from src.selfcal.config import load_config
+from src.selfcal.data.download import download_rrsg
 from src.selfcal.data.simulate import SpiralSimDataset
-from src.selfcal.recon.selfcal import SelfCalUnrolled
 
 app = typer.Typer(add_completion=False)
 
@@ -50,8 +48,7 @@ def simulate(
         dataset = SpiralSimDataset(img_size=img_size, n_coils=n_coils, seed=seed)
         kspace, image, traj = dataset[0]
         typer.echo(
-            f"Simulated sample: kspace={kspace.shape}, image={image.shape}, "
-            f"traj={traj.shape}"
+            f"Simulated sample: kspace={kspace.shape}, image={image.shape}, traj={traj.shape}"
         )
     except NotImplementedError as e:
         typer.echo(f"NotImplementedError: {e}", err=True)
@@ -66,8 +63,10 @@ def train(
     try:
         cfg = load_config(config)
         typer.echo(f"Loaded training config: {cfg}")
-        typer.echo(f"  n_cascades={cfg.n_cascades}, lr={cfg.lr}, "
-                   f"batch={cfg.batch_size}, epochs={cfg.n_epochs}")
+        typer.echo(
+            f"  n_cascades={cfg.n_cascades}, lr={cfg.lr}, "
+            f"batch={cfg.batch_size}, epochs={cfg.n_epochs}"
+        )
         # TODO: actual training loop would go here
         typer.echo("Training loop stub (no actual training performed)")
     except Exception as e:

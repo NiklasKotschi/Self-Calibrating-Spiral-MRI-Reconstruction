@@ -8,17 +8,10 @@ Actual data downloads require network access and are gitignored.
 from __future__ import annotations
 
 import hashlib
-import shutil
-import tarfile
-import zipfile
 from pathlib import Path
-from typing import Optional
 
-import h5py
 import nibabel as nib
 import numpy as np
-import torch
-
 
 # --- Zenodo RRSG dataset ---
 
@@ -159,6 +152,7 @@ def download_ixi(
 
 # --- NIfTI -> normalized 2D complex slices ---
 
+
 def nifti_to_complex_slices(
     nifti_path: str | Path,
     *,
@@ -196,7 +190,7 @@ def nifti_to_complex_slices(
 
     # Normalize
     if normalize:
-        mag = np.sqrt(slice_2d.real ** 2 + slice_2d.imag ** 2)
+        mag = np.sqrt(slice_2d.real**2 + slice_2d.imag**2)
         if mag.max() > 0:
             slice_2d = slice_2d / mag.max()
 
@@ -206,6 +200,7 @@ def nifti_to_complex_slices(
 
 
 # --- ISMRMRD IO ---
+
 
 def read_ismmrhd_slice(
     h5_path: str | Path,

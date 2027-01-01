@@ -86,7 +86,7 @@ def psnr(
     else:
         gt_mag, pred_mag = gt, pred
 
-    mse = torch.mean((gt_mag - pred_mag)**2)
+    mse = torch.mean((gt_mag - pred_mag) ** 2)
     if mse == 0:
         return torch.tensor(100.0)
 
@@ -141,11 +141,14 @@ def ssim(
     sigma_y_sq = pred_mag.var()
     sigma_xy = torch.mean((gt_mag - mu_x) * (pred_mag - mu_y))
 
-    c1 = (0.01 * 1.0)**2
-    c2 = (0.03 * 1.0)**2
+    c1 = (0.01 * 1.0) ** 2
+    c2 = (0.03 * 1.0) ** 2
 
-    ssim_val = (2 * mu_x * mu_y + c1) * (2 * sigma_xy + c2) / \
-               ((mu_x**2 + mu_y**2 + c1) * (sigma_x_sq + sigma_y_sq + c2))
+    ssim_val = (
+        (2 * mu_x * mu_y + c1)
+        * (2 * sigma_xy + c2)
+        / ((mu_x**2 + mu_y**2 + c1) * (sigma_x_sq + sigma_y_sq + c2))
+    )
 
     return ssim_val
 

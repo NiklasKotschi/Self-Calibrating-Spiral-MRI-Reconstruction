@@ -16,9 +16,6 @@ Matching test marked ``@pytest.mark.xfail``.
 
 from __future__ import annotations
 
-from typing import Optional
-
-import numpy as np
 import torch
 
 
@@ -28,9 +25,9 @@ def cg_sense(
     n_iter: int = 20,
     lam: float = 0.1,
     *,
-    im_size: Optional[tuple[int, int]] = None,
+    im_size: tuple[int, int] | None = None,
 ) -> torch.Tensor:
-    """ conjugate gradient SESENSE solver.
+    """conjugate gradient SESENSE solver.
 
     Reconstructs an image from undersampled multi-coil k-space data using
     conjugate gradient descent on the SESENSE objective.
@@ -84,14 +81,12 @@ def cg_sense(
     ... )
     """
     raise NotImplementedError(
-        "TODO(niklas): cg_sense not implemented yet — "
-        "conjugate gradient loop pending."
+        "TODO(niklas): cg_sense not implemented yet — conjugate gradient loop pending."
     )
 
 
 if __name__ == "__main__":
     # Quick verification that the module loads and the function raises
     import sys
-    sys.exit(
-        0 if hasattr(cg_sense, "__name__") else 1
-    )  # just confirm module loads
+
+    sys.exit(0 if hasattr(cg_sense, "__name__") else 1)  # just confirm module loads

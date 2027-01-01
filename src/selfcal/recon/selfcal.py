@@ -13,8 +13,6 @@ Matching test marked ``@pytest.mark.xfail``.
 
 from __future__ import annotations
 
-from typing import Optional
-
 import torch
 import torch.nn as nn
 
@@ -120,11 +118,11 @@ class SelfCalUnrolled(nn.Module):
         kspace_complex = torch.view_as_complex(kspace_view)  # (n_points,)
         # Simple features: center-of-k-space shift, bandwidth estimate
         k_center = torch.fft.ifftshift(kspace_complex).abs().mean()
-        bandwidth = torch.fft.ifftshift(kspace_complex).abs().std()
+        _bandwidth = torch.fft.ifftshift(kspace_complex).abs().std()
 
         # Map to parameter space (learnable but currently fixed proxies)
-        params = self.param_mlp(kcenter)  # simplified: just use one scalar
-        # In full verision: params = self.param_mlp(feature_vector)
+        self.param_mlp(k_center)  # simplified: just use one scalar
+        # In full version: params = self.param_mlp(feature_vector)
         delay = torch.tensor(0.001, dtype=torch.float32)  # placeholder
         eddy_factor = torch.tensor(0.1, dtype=torch.float32)  # placeholder
         lowpass_cutoff = torch.tensor(1.0, dtype=torch.float32)  # placeholder
@@ -166,9 +164,11 @@ class SelfCalUnrolled(nn.Module):
         #   corrected = apply_tractory_correction(image, g_real)
         # For now, return image unchanged with a warning.
         import warnings
+
         warnings.warn(
             "Gradient-model update not applied; returning image as-is (stub).",
             UserWarning,
+            stacklevel=2,
         )
         return image
 
@@ -236,6 +236,7 @@ class SelfCalUnrolled(nn.Module):
 if __name__ == "__main__":
     # Verify module loads and function raises
     import sys
+
     model = None
     try:
         model = SelfCalUnrolled(n_cascades=2, n_k_steps=1, n_coils=4, img_size=32)

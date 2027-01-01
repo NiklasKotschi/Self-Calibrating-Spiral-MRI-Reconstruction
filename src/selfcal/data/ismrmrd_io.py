@@ -1,20 +1,18 @@
-"""Read one slice of ISMRMRD HDF5 lazily (k-space, trajectory, coil maps if present).
+"""Read one slice of ISMRMRD HDF5 lazily (k-space, trajectory, coil maps if present) — STUB.
 
-Provides a lightweight iterator over ISMRMRD-format data, useful for
+Placeholder for a lightweight iterator over ISMRMRD-format data, useful for
 feeding simulated or real MRI data into the reconstruction pipeline.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
-import h5py
 import numpy as np
 
 
 class ISMRMRDSliceReader:
-    """Lazy reader for a single slice of ISMRMRD HDF5 data.
+    """Lazy reader for a single slice of ISMRMRD HDF5 data — STUB.
 
     Parameters
     ----------
@@ -27,61 +25,16 @@ class ISMRMRDSliceReader:
     def __init__(self, h5_path: str | Path, *, slice_idx: int | None = None) -> None:
         self.h5_path = Path(h5_path)
         self.slice_idx = slice_idx
-        self._file: Optional[h5py.File] = None
-        self._data: Optional[dict] = None
-        self._load()
-
-    def _load(self) -> None:
-        """Load the HDF5 file and extract the requested slice."""
-        with h5py.File(self.h5_path, "r") as f:
-            # Read k-space
-            kspace = f["kspace"][:]
-            if kspace.ndim == 1:
-                kspace = kspace[np.newaxis, :]  # (1, n_points)
-
-            # Read trajectory if present
-            trajectory = None
-            if "trajectory" in f:
-                traj = f["trajectory"][:].astype(np.float32)
-                if traj.ndim == 1:
-                    traj = traj.reshape(-1, 2)
-                trajectory = traj
-
-            # Read coil maps if present
-            coil_maps = None
-            if "coil_map" in f:
-                cm = f["coil_map"][:]
-                if cm.ndim == 2:
-                    # (n_coils, n_points) -> (n_coils, n_points, 2) real/imag
-                    if cm.shape[1] == 2:
-                        coil_maps = cm
-                    else:
-                        # assume real only, make complex
-                        coil_maps = np.stack([cm, np.zeros_like(cm)], axis=2)
-
-            # Slice selection (ISMRMRD often has multiple slices; pick one)
-            if self.slice_idx is not None and kspace.shape[0] > 1:
-                kspace = kspace[self.slice_idx : self.slice_idx + 1]
-                if trajectory is not None:
-                    trajectory = trajectory[self.slice_idx : self.slice_idx + 1]
-                if coil_maps is not None:
-                    coil_maps = coil_maps[self.slice_idx : self.slice_idx + 1]
-
-            self._data = {
-                "kspace": kspace,           # (n_coils, n_points) or (n_points,)
-                "trajectory": trajectory,   # (n_points, 2) or None
-                "coil_maps": coil_maps,     # (n_coils, n_points, 2) or None
-            }
+        raise NotImplementedError(
+            "TODO(niklas), week 9: ISMRMRDSliceReader not implemented yet — "
+            "HDF5 lazy loading, k-space/trajectory/coil_map extraction pending."
+        )
 
     def __getitem__(self, key: str) -> np.ndarray:
-        """Get one of: ``"kspace"``, ``"trajectory"``, ``"coil_maps"``."""
-        if self._data is None:
-            raise ValueError("Data not loaded")
-        return self._data[key]
-
-    def __del__(self) -> None:
-        if self._file is not None:
-            self._file.close()
+        """Get one of: ``"kspace"``, ``"trajectory"``, ``"coil_maps"`` — STUB."""
+        raise NotImplementedError(
+            "TODO(niklas), week 9: ISMRMRDSliceReader.__getitem__ not implemented yet."
+        )
 
 
 def read_ismmrhd_slice(
@@ -89,15 +42,19 @@ def read_ismmrhd_slice(
     *,
     slice_idx: int | None = None,
 ) -> dict[str, np.ndarray]:
-    """Convenience function: read one slice of ISMRMRD HDF5.
+    """Convenience function: read one slice of ISMRMRD HDF5 — STUB.
 
     Returns a dict with keys ``"kspace"``, ``"trajectory"``,
     ``"coil_maps"`` (possibly None).
     """
-    reader = ISMRMRDSliceReader(h5_path, slice_idx=slice_idx)
-    return reader._data
+    raise NotImplementedError(
+        "TODO(niklas), week 9: read_ismmrhd_slice not implemented yet — "
+        "convenience wrapper pending ISMRMRDSliceReader implementation."
+    )
 
 
 if __name__ == "__main__":
     # Quick verification
-    print("ismrmrd_io module loaded successfully")
+    import sys
+
+    sys.exit(0 if hasattr(ISMRMRDSliceReader, "__init__") else 1)

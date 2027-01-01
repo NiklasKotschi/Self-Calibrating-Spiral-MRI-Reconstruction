@@ -1,9 +1,7 @@
-"""Tests for the gradient system model — all xfail (not implemented yet).
+"""Tests for the gradient system model — STUB tests.
 
-These tests are marked ``@pytest.mark.xfail`` with ``strict=False`` so
-that ``uv run pytest -q`` reports them as expected failures rather than
-hard errors. They verify the *interface* (signatures, docstrings, shapes)
-that the eventual implementation must satisfy.
+The model is a stub (raises NotImplementedError). These tests are marked
+as strict xfail to verify the interface exists while expecting failure.
 """
 
 from __future__ import annotations
@@ -13,8 +11,10 @@ import pytest
 
 from src.selfcal.physics.gradient_model import GradientTransferModel
 
+# All tests in this file depend on the stub GradientTransferModel
+pytestmark = pytest.mark.xfail(raises=NotImplementedError, strict=True)
 
-@pytest.mark.xfail(reason="not implemented yet", strict=False)
+
 def test_gradient_model_identity() -> None:
     """Test that the gradient model reduces to identity when no params given.
 
@@ -31,19 +31,14 @@ def test_gradient_model_identity() -> None:
     g_out = model.apply(g_nom, delay=0.0, eddy_factor=0.0, lowpass_cutoff=1e6)
 
     # Check shape preserved
-    assert g_out.shape == g_nom.shape, (
-        f"Output shape {g_out.shape} != input shape {g_nom.shape}"
-    )
+    assert g_out.shape == g_nom.shape, f"Output shape {g_out.shape} != input shape {g_nom.shape}"
 
     # Check values are close to identity (no shift, no scaling)
     # With zero delay and no eddy, g_out ≈ g_nom
     max_diff = (g_out - g_nom).abs().max().item()
-    assert max_diff < 1e-4, (
-        f"Identity test failed: max diff {max_diff} >= 1e-4"
-    )
+    assert max_diff < 1e-4, f"Identity test failed: max diff {max_diff} >= 1e-4"
 
 
-@pytest.mark.xfail(reason="not implemented yet", strict=False)
 def test_gradient_model_pure_delay() -> None:
     """Test that the gradient model applies a pure time delay.
 
@@ -70,7 +65,6 @@ def test_gradient_model_pure_delay() -> None:
     # (A real test would compare against scipy.ndimage.shift reference.)
 
 
-@pytest.mark.xfail(reason="not implemented yet", strict=False)
 def test_gradient_model_dc_gain() -> None:
     """Test that the gradient model has correct DC (zero-frequency) gain.
 
@@ -84,11 +78,9 @@ def test_gradient_model_dc_gain() -> None:
     g_nom = torch.full((100,), const_val, dtype=torch.float32)
 
     # High cutoff -> should preserve DC gain ~ const_val
-    g_high = model.apply(g_nom, delay=0.0, eddy_factor=0.0,
-                         lowpass_cutoff=1e6)
+    g_high = model.apply(g_nom, delay=0.0, eddy_factor=0.0, lowpass_cutoff=1e6)
     # Low cutoff -> should attenuate DC
-    g_low = model.apply(g_nom, delay=0.0, eddy_factor=0.0,
-                        lowpass_cutoff=10.0)
+    g_low = model.apply(g_nom, delay=0.0, eddy_factor=0.0, lowpass_cutoff=10.0)
 
     # DC gain check: mean of output approximates input * transfer_function(0)
     # With high cutoff, mean should be close to input mean
@@ -101,7 +93,6 @@ def test_gradient_model_dc_gain() -> None:
     )
 
 
-@pytest.mark.xfail(reason="not implemented yet", strict=False)
 def test_gradient_model_torch_autograd() -> None:
     """Test that GradientTransferModel supports ``torch.autograd.gradcheck``.
 
@@ -129,5 +120,6 @@ def test_gradient_model_torch_autograd() -> None:
 if __name__ == "__main__":
     # Quick manual run
     import sys
+
     print("Running gradient model tests as __main__")
     sys.exit(0)

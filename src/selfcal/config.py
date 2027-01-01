@@ -65,7 +65,7 @@ class ModelConfig(pydantic.BaseModel):
         -------
         ModelConfig
         """
-        with open(path, "r") as f:
+        with open(path) as f:
             data = yaml.safe_load(f)
         return cls(**data)
 
@@ -109,7 +109,7 @@ class TrainConfig(pydantic.BaseModel):
         -------
         TrainConfig
         """
-        with open(path, "r") as f:
+        with open(path) as f:
             data = yaml.safe_load(f)
         return cls(**data)
 
@@ -126,7 +126,7 @@ def load_config(path: str | Path, /) -> SimConfig | ModelConfig | TrainConfig:
     -------
         One of SimConfig, ModelConfig, or TrainConfig.
     """
-    with open(path, "r") as f:
+    with open(path) as f:
         data = yaml.safe_load(f)
     model_name = data.get("_model", "")
     if model_name == "SimConfig":

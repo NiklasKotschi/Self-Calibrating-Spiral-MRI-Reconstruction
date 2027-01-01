@@ -83,7 +83,9 @@ class GradientTransferModel(nn.Module):
         -----
         The transfer function ``H(f)`` is modeled as::
 
-            H(f) = exp(-j * 2*pi * f * delay) * (1 - eddy_factor * (j*2*pi*f) / (j*2*pi*f + 1/tau_e)) * LP(f)
+            H(f) = exp(-j * 2*pi * f * delay)
+                 * (1 - eddy_factor * (j*2*pi*f) / (j*2*pi*f + 1/tau_e))
+                 * LP(f)
 
         where ``LP(f)`` is a low-pass filter with bandwidth *lowpass_cutoff*.
 
@@ -137,6 +139,5 @@ class GradientTransferModel(nn.Module):
 if __name__ == "__main__":
     # Smoke test: module loads and signature exists
     import sys
-    sys.exit(
-        0 if hasattr(GradientTransferModel, "apply") else 1
-    )
+
+    sys.exit(0 if hasattr(GradientTransferModel, "apply") else 1)

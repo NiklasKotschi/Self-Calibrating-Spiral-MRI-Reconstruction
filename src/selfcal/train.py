@@ -1,19 +1,16 @@
-"""Generic training loop with autocast, grad clipping, and optional MLflow.
+"""Generic training loop with autocast, grad clipping, and optional MLflow — STUB.
 
-Provides the core training infrastructure for training spiral-selfcal
+Placeholder for the core training infrastructure for training spiral-selfcal
 reconstruction models on simulated or real MRI data.
 """
 
 from __future__ import annotations
 
-import time
 from pathlib import Path
-from typing import Any, Optional
 
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from tqdm import tqdm
 
 from .config import TrainConfig
 
@@ -25,10 +22,10 @@ def train_one_epoch(
     criterion: nn.Module,
     device: torch.device,
     *,
-    scaler: Optional[torch.amp.GradScaler] = None,
+    scaler: torch.amp.GradScaler | None = None,
     grad_clip: float = 1.0,
 ) -> float:
-    """Run one epoch of training.
+    """Run one epoch of training — STUB.
 
     Parameters
     ----------
@@ -52,54 +49,22 @@ def train_one_epoch(
     loss: float
         Average training loss for the epoch.
     """
-    model.train()
-    total_loss = 0.0
-
-    for batch_idx, (kspace, target_img, trajectory) in enumerate(loader):
-        kspace = kspace.to(device)
-        target_img = target_img.to(device)
-        trajectory = trajectory.to(device)
-
-        optimizer.zero_grad()
-
-        # Forward pass with mixed precision
-        with torch.amp.autocast(device_type=device.type, enabled=scaler is not None):
-            # Forward pass needs the NUFFT operator which is created per-batch
-            # or passed in if fixed.
-            from .physics.operators import create_operator
-            n_coils = kspace.shape[1]
-            op = create_operator(trajectory[0], n_coils=n_coils) # simplify: assume same traj for batch
-
-            pred_img = model(kspace, op)
-            loss = criterion(pred_img, target_img)
-
-        # Backward pass
-        if scaler is not None:
-            scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
-            scaler.step(optimizer)
-            scaler.update()
-        else:
-            loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
-            optimizer.step()
-
-        total_loss += loss.item()
-
-    return total_loss / len(loader)
+    raise NotImplementedError(
+        "TODO(niklas), week 5: train_one_epoch not implemented yet — "
+        "forward pass with NUFFT operator, mixed precision, and gradient clipping pending."
+    )
 
 
 def train_loop(
     model: nn.Module,
     train_loader: DataLoader,
-    val_loader: Optional[DataLoader],
+    val_loader: DataLoader | None,
     config: TrainConfig,
     checkpoint_dir: str | Path,
     *,
     use_mlflow: bool = False,
 ) -> None:
-    """Main training loop.
+    """Main training loop — STUB.
 
     Parameters
     ----------
@@ -116,50 +81,14 @@ def train_loop(
     use_mlflow: bool, default False
         Whether to track experiments with MLflow.
     """
-    device = torch.device(config.device)
-    model.to(device)
-
-    optimizer = torch.optim.Adam(model.parameters(), lr=config.lr)
-    criterion = nn.MSELoss()
-    scaler = torch.amp.GradScaler(enabled=config.mixed_precision)
-
-    checkpoint_path = Path(checkpoint_dir)
-    checkpoint_path.mkdir(parents=True, exist_ok=True)
-
-    print(f"Starting training for {config.n_epochs} epochs on {device}...")
-
-    if use_mlflow:
-        import mlflow
-        mlflow.log_params(config.model_dump())
-
-    for epoch in range(config.n_epochs):
-        start_time = time.time()
-        train_loss = train_one_epoch(
-            model, train_loader, optimizer, criterion, device,
-            scaler=scaler if config.mixed_precision else None
-        )
-
-        epoch_time = time.time() - start_time
-        print(f"Epoch {epoch+1}/{config.n_epochs}: "
-              f"Loss={train_loss:.6f}, Time={epoch_time:.1f}s")
-
-        if use_mlflow:
-            import mlflow
-            mlflow.log_metric("train_loss", train_loss, step=epoch)
-
-        # Save checkpoint
-        if (epoch + 1) % 5 == 0 or (epoch + 1) == config.n_epochs:
-            torch.save(
-                {
-                    "epoch": epoch,
-                    "model_state_dict": model.state_dict(),
-                    "optimizer_state_dict": optimizer.state_dict(),
-                    "loss": train_loss,
-                },
-                checkpoint_path / f"checkpoint_epoch_{epoch+1}.pt",
-            )
+    raise NotImplementedError(
+        "TODO(niklas), week 5: train_loop not implemented yet — "
+        "optimizer setup, epoch loop, validation, checkpointing, and MLflow logging pending."
+    )
 
 
 if __name__ == "__main__":
     # Smoke test
-    print("train module loaded successfully")
+    import sys
+
+    sys.exit(0 if hasattr(train_one_epoch, "__name__") else 1)

@@ -6,9 +6,7 @@ load_yaml() works as expected.
 
 from __future__ import annotations
 
-import pytest
-
-from src.selfcal.config import SimConfig, ModelConfig, TrainConfig, load_config
+from src.selfcal.config import ModelConfig, SimConfig, TrainConfig, load_config
 
 
 def test_simconfig_load() -> None:
@@ -62,9 +60,10 @@ def test_trainconfig_yaml() -> None:
 
 def test_load_config_yaml_sim() -> None:
     """load_config auto-detects SimConfig from YAML."""
-    import yaml
-    import tempfile
     import os
+    import tempfile
+
+    import yaml
 
     data = {
         "_model": "SimConfig",
@@ -87,9 +86,10 @@ def test_load_config_yaml_sim() -> None:
 
 def test_load_config_yaml_train() -> None:
     """load_config auto-detects TrainConfig from YAML."""
-    import yaml
-    import tempfile
     import os
+    import tempfile
+
+    import yaml
 
     data = {
         "_model": "TrainConfig",

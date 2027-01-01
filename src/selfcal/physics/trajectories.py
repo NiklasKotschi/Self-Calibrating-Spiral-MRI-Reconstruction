@@ -1,8 +1,8 @@
-"""Spiral trajectory generation for k-space acquisition.
+"""Spiral trajectory generation for k-space acquisition — STUB.
 
-Provides functions to generate nominal spiral trajectories with slew-rate
-and amplitude constraints, and to export them in the convention expected by
-:mod:`mri-nufft`.
+Placeholder for functions to generate nominal spiral trajectories with
+slew-rate and amplitude constraints, and to export them in the convention
+expected by mri-nufft.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ def archimedean_spiral(
     slew_limit: float | None = None,
     amp_limit: float | None = None,
 ) -> np.ndarray:
-    """Generate an Archimedean spiral k-space trajectory.
+    """Generate an Archimedean spiral k-space trajectory — STUB.
 
     Parameters
     ----------
@@ -52,31 +52,16 @@ def archimedean_spiral(
     *slew_limit* or *amp_limit* are given, the resulting trajectory may be
     clipped or amplitude-constrained, but the nominal (unconstrained) shape
     is always returned for consistency with the no-limits case.
+
+    Raises
+    ------
+    NotImplementedError
+        This is a stub; the full trajectory generation is not implemented.
     """
-    t = np.linspace(0, 1, n_samples)
-    # Polar: r = k_max * t^2, theta = 2*pi*n_arms*t
-    r = k_max * t ** 2
-    theta = 2 * np.pi * n_arms * t
-
-    kx = r * np.cos(theta)
-    ky = r * np.sin(theta)
-
-    traj = np.column_stack([kx, ky]).astype(np.float32)
-
-    if slew_limit is not None or amp_limit is not None:
-        # Compute approximate gradient amplitudes and scale down if needed
-        grad = np.diff(traj, axis=0)  # dk/dt approx
-        amp = np.linalg.norm(grad, axis=1).max()
-        if amp_limit is not None and amp > amp_limit:
-            traj = traj * (amp_limit / amp)
-        if slew_limit is not None:
-            # Rough check: slew ~ amp * delta_t; if violated, scale further
-            dt = np.diff(t).mean()
-            slew_est = amp / dt if dt > 0 else 0
-            if slew_est > slew_limit:
-                traj = traj * (slew_limit / slew_est)
-
-    return traj
+    raise NotImplementedError(
+        "TODO(niklas), week 2: archimedean_spiral not implemented yet — "
+        "slew/amp-limited trajectory generation pending."
+    )
 
 
 def nominal_spiral(
@@ -87,7 +72,7 @@ def nominal_spiral(
     slew_limit: float | None = None,
     amp_limit: float | None = None,
 ) -> np.ndarray:
-    """Generate a nominal spiral k-space trajectory (convenience wrapper).
+    """Generate a nominal spiral k-space trajectory (convenience wrapper) — STUB.
 
     Parameters
     ----------
@@ -105,18 +90,35 @@ def nominal_spiral(
     traj: np.ndarray shape (n_samples, 2)
         K-space trajectory in 1/m, mri-nufft convention.
     """
-    return archimedean_spiral(
-        n_samples=n_samples,
-        k_max=k_max,
-        n_arms=3,
-        slew_limit=slew_limit,
-        amp_limit=amp_limit,
+    raise NotImplementedError(
+        "TODO(niklas), week 2: nominal_spiral not implemented yet — "
+        "convenience wrapper pending core implementation."
+    )
+
+
+def compute_zhao_weights(
+    trajectory: np.ndarray,
+) -> np.ndarray:
+    """Compute Zhao density compensation weights — STUB.
+
+    Parameters
+    ----------
+    trajectory: np.ndarray shape (n_points, 2)
+        K-space trajectory in 1/m.
+
+    Returns
+    -------
+    weights: np.ndarray shape (n_points,)
+        Density compensation weights for the trajectory.
+    """
+    raise NotImplementedError(
+        "TODO(niklas), week 3: compute_zhao_weights not implemented yet — "
+        "Zhao weighting for density compensation pending."
     )
 
 
 if __name__ == "__main__":
     # Quick smoke test
-    traj = nominal_spiral(n_samples=200, k_max=0.5)
-    print(f"Generated spiral trajectory: shape={traj.shape}, dtype={traj.dtype}")
-    print(f"k-range: [{traj[:, 0].min():.3f}, {traj[:, 0].max():.3f}] x "
-          f"[{traj[:, 1].min():.3f}, {traj[:, 1].max():.3f}]")
+    import sys
+
+    sys.exit(0 if hasattr(archimedean_spiral, "__name__") else 1)
